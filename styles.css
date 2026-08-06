@@ -1286,3 +1286,268 @@ button:active {
   .contact-layout .contact-icon { width: 58px; height: 58px; font-size: 1.55rem; }
   .contact-layout .info-block { padding: 1.2rem; }
 }
+
+/* Contact layout alignment */
+.contact-grid-layout {
+  align-items: start;
+}
+
+.contact-layout .page-copy {
+  align-self: start;
+}
+
+.contact-layout .contact-grid {
+  align-items: stretch;
+}
+
+.contact-layout .contact-card {
+  min-height: 208px;
+  justify-content: flex-start;
+}
+
+.contact-layout .contact-card p {
+  margin-top: 0;
+}
+
+.contact-layout .contact-panel {
+  align-self: start;
+}
+
+.contact-layout .info-block {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.contact-layout .info-block:hover {
+  transform: translateY(-2px);
+  border-color: rgba(76, 110, 245, 0.26);
+  box-shadow: 0 18px 34px rgba(18, 35, 63, 0.11);
+}
+
+/* Contact page layout refresh */
+#contact { scroll-margin-top: 7.5rem; }
+
+.contact-section.contact-layout {
+  max-width: 1280px;
+  margin: 1.75rem auto 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.contact-section > .section-heading {
+  margin-bottom: 0.55rem;
+}
+
+.contact-grid-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.contact-layout .page-copy {
+  gap: 1.25rem;
+}
+
+.contact-layout .page-intro {
+  max-width: 760px;
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.contact-layout .contact-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-layout .contact-card {
+  min-height: 196px;
+  padding: 1.35rem;
+}
+
+.contact-layout .contact-icon {
+  width: 60px;
+  height: 60px;
+  font-size: 1.6rem;
+}
+
+.contact-layout .contact-panel {
+  grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.28fr);
+  gap: 1rem;
+  align-items: stretch;
+  height: auto;
+}
+
+.contact-layout .info-block {
+  height: 100%;
+  padding: 1.45rem 1.5rem;
+}
+
+.contact-layout .info-block:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-layout .faq-list li:first-child { padding-top: 0.35rem; }
+.contact-layout .faq-list li:last-child { padding-bottom: 0; }
+
+@media (max-width: 900px) {
+  .contact-layout .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-layout .info-block:first-child {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .contact-section.contact-layout {
+    margin-top: 1rem;
+    padding: 1.35rem 1.15rem;
+  }
+
+  .contact-layout .contact-grid { grid-template-columns: 1fr; }
+  .contact-layout .contact-card { min-height: 0; }
+  .contact-layout .info-block { padding: 1.25rem; }
+}
+
+/* Home statistics visual refresh */
+.home-intro {
+  margin-bottom: 1.5rem;
+}
+
+.stats-section {
+  gap: 1.1rem;
+  margin-bottom: 0;
+}
+
+.stat-card {
+  position: relative;
+  min-height: 154px;
+  padding: 1.35rem;
+  overflow: hidden;
+  justify-content: space-between;
+  border-color: rgba(76, 110, 245, 0.14);
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  right: -2rem;
+  bottom: -2.75rem;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: rgba(76, 110, 245, 0.06);
+}
+
+.stat-card__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.38rem;
+}
+
+.stat-card strong {
+  font-size: clamp(1.65rem, 2.2vw, 2rem);
+}
+
+.stat-card span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.stat-card__icon {
+  position: absolute;
+  z-index: 1;
+  top: 1.15rem;
+  right: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(76, 110, 245, 0.16), rgba(76, 110, 245, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  font-size: 1.55rem !important;
+  line-height: 1;
+}
+
+.stat-card:hover .stat-card__icon {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.stat-card__icon {
+  transition: transform 180ms ease;
+}
+
+@media (max-width: 720px) {
+  .stat-card { min-height: 142px; padding: 1.15rem; }
+  .stat-card__icon { top: 0.95rem; right: 0.95rem; width: 3rem; height: 3rem; }
+}
+
+/* Centre the portal metrics and align their height with the home CTA. */
+.home-intro {
+  align-items: stretch;
+}
+
+.stats-section {
+  height: 100%;
+}
+
+.stat-card,
+.cta-panel {
+  min-height: 336px;
+}
+
+.stat-card {
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.stat-card::after {
+  right: -2.5rem;
+  bottom: -3rem;
+}
+
+.stat-card__icon {
+  position: relative;
+  top: auto;
+  right: auto;
+  order: -1;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.15rem;
+  font-size: 1.8rem !important;
+}
+
+.stat-card__copy {
+  justify-items: center;
+  gap: 0.45rem;
+}
+
+.stat-card strong {
+  font-size: clamp(1.85rem, 2.4vw, 2.2rem);
+}
+
+@media (max-width: 1100px) {
+  .stat-card,
+  .cta-panel {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 720px) {
+  .stat-card,
+  .cta-panel {
+    min-height: 210px;
+  }
+
+  .stat-card__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.6rem !important;
+  }
+}
