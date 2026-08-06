@@ -1,37 +1,40 @@
 # CampusConnect
 
-CampusConnect is a responsive static single-page application for a college events portal. It lets students browse upcoming campus activities, search for events, filter by category, and expand event details without using any backend.
+CampusConnect has been upgraded into a modular React application while preserving the existing UI. The app now uses reusable components, React state, props-based communication, and a simple form with isolated state.
 
 ## Features
 
-- Clean hero section with a featured event summary
-- Event cards for technical, workshop, cultural, and sports activities
-- Live search and category-based filtering
-- Expand/collapse event details on each card
-- About and contact sections for campus event information
-- Responsive layout for desktop and mobile screens
+- React-based single-page experience with the same visual layout
+- Reusable components for the navbar, hero, event list, event cards, and contact form
+- State-driven search and category filtering using useState
+- Expand/collapse event details controlled by component state
+- Nested component communication through props
+- Simple contact form with local form state
 
 ## Project Structure
 
-- index.html - Main page structure
-- styles.css - Styling and responsive layout
-- app.js - Event rendering and interactive behavior
+- index.html - Main HTML entry page
+- src/main.jsx - React entry point
+- src/components/App.jsx - Main app component and child components
+- src/data/events.js - Event data source
+- styles.css - Existing styling reused for the UI
 - ai-docs/milestones.md - Development milestones and planning notes
 
 ## How to View the Project
 
-Open index.html in your browser to view the portal locally.
-
-If you prefer a simple local server, you can run:
+Install dependencies and run the development server:
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000 in your browser.
+Then open the local Vite URL shown in the terminal.
 
 ## Technologies Used
 
+- React
+- Vite
 - HTML
 - CSS
 - JavaScript
