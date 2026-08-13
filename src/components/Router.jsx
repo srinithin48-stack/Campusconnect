@@ -7,8 +7,9 @@ import AboutPage from './AboutPage';
 import RegisterPage from './RegisterPage';
 import ContactPage from './ContactPage';
 import Footer from './Footer';
+import AdminActivityLogs from './AdminActivityLogs';
 
-function Router({ events, searchTerm, onSearchChange, categories, activeCategory, onCategoryChange, expandedEventId, onToggleExpanded }) {
+function Router({ events, allEvents, searchTerm, onSearchChange, categories, activeCategory, onCategoryChange, expandedEventId, onToggleExpanded }) {
   return (
     <BrowserRouter>
       <Navbar />
@@ -30,8 +31,9 @@ function Router({ events, searchTerm, onSearchChange, categories, activeCategory
           }
         />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/register" element={<RegisterPage events={allEvents} />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/admin/activity-logs" element={<AdminActivityLogs />} />
         <Route path="*" element={<Navigate replace to="/" />} />
       </Routes>
       <Footer />
