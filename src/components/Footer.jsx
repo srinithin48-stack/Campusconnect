@@ -11,8 +11,10 @@ function Footer() {
         <span aria-hidden="true">{'\u2022'}</span>
         <NavLink to="/events">Events</NavLink>
         <span aria-hidden="true">{'\u2022'}</span>
+        <NavLink to="/about">About</NavLink>
+         <span aria-hidden="true">{'\u2022'}</span>
         <NavLink to="/register">Register</NavLink>
-        <span aria-hidden="true">{'\u2022'}</span>
+         <span aria-hidden="true">{'\u2022'}</span>
         <NavLink to="/contact">Contact</NavLink>
       </nav>
     </footer>

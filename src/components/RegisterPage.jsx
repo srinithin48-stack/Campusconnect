@@ -1,7 +1,7 @@
 import React from 'react';
 import RegistrationForm from './RegistrationForm';
 
-function RegisterPage() {
+function RegisterPage({ events }) {
   return (
     <section className="registration-wrapper registration-layout">
       <div className="section-heading highlight">
@@ -33,7 +33,7 @@ function RegisterPage() {
             </div>
           </div>
         </div>
-        <RegistrationForm />
+        <RegistrationForm events={events} />
       </div>
     </section>
   );

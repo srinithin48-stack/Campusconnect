@@ -1,12 +1,25 @@
-import React, { useMemo, useState } from 'react';
-import { eventsData } from '../data/events';
+import React, { useEffect, useMemo, useState } from 'react';
+import api from '../api/client';
 import Router from './Router';
 
 function App() {
-  const [events] = useState(eventsData);
+  const [events, setEvents] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [expandedEventId, setExpandedEventId] = useState(null);
+
+  useEffect(() => {
+    const loadEvents = async () => {
+      try {
+        const response = await api.get('/events');
+        setEvents(Array.isArray(response.data) ? response.data : []);
+      } catch (error) {
+        console.error('Unable to load events from JSON Server.', error);
+      }
+    };
+
+    loadEvents();
+  }, []);
 
   const visibleEvents = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
@@ -29,6 +42,7 @@ function App() {
     <>
       <Router
         events={visibleEvents}
+        allEvents={events}
         searchTerm={searchTerm}
         onSearchChange={(event) => setSearchTerm(event.target.value)}
         categories={categories}
